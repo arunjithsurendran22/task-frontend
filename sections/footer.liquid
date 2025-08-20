@@ -1,0 +1,178 @@
+<footer class="ftr" style="background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};">
+  <div class="page-width ftr__inner">
+
+    <!-- TOP: brand + 4 columns -->
+    <div class="ftr__top">
+      <!-- Brand -->
+      <div class="ftr__brand">
+        {% if section.settings.logo != blank %}
+          <img class="ftr__logo-img" src="{{ section.settings.logo | image_url: width: 240 }}" alt="{{ shop.name | escape }}">
+        {% else %}
+          <div class="ftr__logo-text">{{ section.settings.brand_title | default: shop.name }}</div>
+        {% endif %}
+
+        {% if section.settings.brand_text != blank %}
+          <p class="ftr__desc">{{ section.settings.brand_text }}</p>
+        {% endif %}
+
+        {% if section.settings.show_socials %}
+          <ul class="ftr__socials">
+            {% if section.settings.social_x != blank %}
+              <li><a href="{{ section.settings.social_x }}" aria-label="X / Twitter" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.244 2H21l-6.6 7.54L22.5 22h-6.88l-4.49-5.43L5.78 22H3l7.07-8.07L1.5 2h6.94l4.06 4.94L18.244 2Zm-2.4 18h1.39L7.24 4h-1.4l10 16Z"/></svg>
+              </a></li>
+            {% endif %}
+            {% if section.settings.social_facebook != blank %}
+              <li><a href="{{ section.settings.social_facebook }}" aria-label="Facebook" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-9h3l.5-4h-3.5V6.5c0-1.1.3-1.8 1.9-1.8H17V1.1C16.3 1 15.2 1 14 1c-3 0-5 1.8-5 5.1V9H6v4h3v9h4.5Z"/></svg>
+              </a></li>
+            {% endif %}
+            {% if section.settings.social_instagram != blank %}
+              <li><a href="{{ section.settings.social_instagram }}" aria-label="Instagram" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3Zm0 7.7A3 3 0 1 1 15 12a3 3 0 0 1-3 3Zm5.9-7.9a1.1 1.1 0 1 0-1.1-1.1 1.11 1.11 0 0 0 1.1 1.1ZM21.8 7a6.1 6.1 0 0 0-1.5-3.3A6.1 6.1 0 0 0 17 2.2C15.7 2.1 8.3 2.1 7 2.2A6.1 6.1 0 0 0 3.7 3.7 6.1 6.1 0 0 0 2.2 7c-.1 1.3-.1 8.7 0 10a6.1 6.1 0 0 0 1.5 3.3A6.1 6.1 0 0 0 7 21.8c1.3.1 8.7.1 10 0a6.1 6.1 0 0 0 3.3-1.5 6.1 6.1 0 0 0 1.5-3.3c.1-1.3.1-8.7 0-10Z"/></svg>
+              </a></li>
+            {% endif %}
+            {% if section.settings.social_github != blank %}
+              <li><a href="{{ section.settings.social_github }}" aria-label="GitHub" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-3 .7-3.6-1.4-3.6-1.4a2.8 2.8 0 0 0-1.2-1.6c-1-.7.1-.7.1-.7a2.3 2.3 0 0 1 1.7 1.1 2.4 2.4 0 0 0 3.2.9 2.4 2.4 0 0 1 .7-1.5c-2.4-.3-4.9-1.2-4.9-5.3a4.1 4.1 0 0 1 1.1-2.9 3.8 3.8 0 0 1 .1-2.8s.9-.3 2.9 1.1a10 10 0 0 1 5.3 0c2-1.4 2.9-1.1 2.9-1.1a3.8 3.8 0 0 1 .1 2.8 4.1 4.1 0 0 1 1.1 2.9c0 4.1-2.5 5-4.9 5.3a2.7 2.7 0 0 1 .8 2.1V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+              </a></li>
+            {% endif %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <!-- Columns -->
+      <div class="ftr__cols">
+        <div class="ftr__col">
+          <h4 class="ftr__heading">{{ section.settings.col1_title }}</h4>
+          <ul class="ftr__links">
+            {% for link in section.settings.col1_menu.links %}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{% endfor %}
+          </ul>
+        </div>
+        <div class="ftr__col">
+          <h4 class="ftr__heading">{{ section.settings.col2_title }}</h4>
+          <ul class="ftr__links">
+            {% for link in section.settings.col2_menu.links %}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{% endfor %}
+          </ul>
+        </div>
+        <div class="ftr__col">
+          <h4 class="ftr__heading">{{ section.settings.col3_title }}</h4>
+          <ul class="ftr__links">
+            {% for link in section.settings.col3_menu.links %}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{% endfor %}
+          </ul>
+        </div>
+        <div class="ftr__col">
+          <h4 class="ftr__heading">{{ section.settings.col4_title }}</h4>
+          <ul class="ftr__links">
+            {% for link in section.settings.col4_menu.links %}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr class="ftr__rule">
+
+    <!-- BOTTOM: copyright + payment icons -->
+    <div class="ftr__bottom">
+      <div class="ftr__copy">
+        {% if section.settings.custom_copy != blank %}
+          {{ section.settings.custom_copy }}
+        {% else %}
+          {{ shop.name }} © {{ 'now' | date: '%Y' }}, All rights reserved
+        {% endif %}
+      </div>
+
+      {% if section.settings.show_payment_icons %}
+        <div class="ftr__payments">
+          {% for type in shop.enabled_payment_types %}
+            {{ type | payment_type_svg_tag }}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <style>
+    .ftr{ padding: 28px 0 22px; }
+    .ftr__inner{ display:grid; gap:18px; }
+
+    .ftr__top{
+      display:grid; grid-template-columns: 1.2fr 3fr; gap:28px; align-items:start;
+    }
+
+    /* brand */
+    .ftr__logo-img{ height:28px; width:auto; }
+    .ftr__logo-text{ font-weight:900; letter-spacing:.04em; font-size: clamp(18px,2.4vw,26px); }
+    .ftr__desc{ margin:10px 0 14px; color:#666; max-width: 38ch; line-height:1.5; }
+    .ftr__socials{ display:flex; gap:10px; margin:0; padding:0; list-style:none; }
+    .ftr__socials a{
+      display:grid; place-items:center; width:32px; height:32px; border-radius:999px;
+      background:#fff; color:#222; border:1px solid #e6e6e6;
+    }
+
+    /* columns */
+    .ftr__cols{ display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:22px; }
+    .ftr__heading{ margin:4px 0 10px; letter-spacing:.12em; font-size:.9rem; font-weight:700; color:#444; text-transform:uppercase; }
+    .ftr__links{ display:grid; gap:8px; margin:0; padding:0; list-style:none; }
+    .ftr__links a{ color:inherit; text-decoration:none; opacity:.9; }
+    .ftr__links a:hover{ text-decoration:underline; }
+
+    /* divider */
+    .ftr__rule{ height:1px; border:none; background:#e6e6e6; margin:6px 0 0; }
+
+    /* bottom row */
+    .ftr__bottom{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; }
+    .ftr__copy{ color:#666; font-size:.95rem; }
+    .ftr__payments svg{ height:22px; width:auto; margin-left:10px; opacity:.95; }
+
+    /* responsive */
+    @media (max-width:1100px){
+      .ftr__top{ grid-template-columns: 1fr; }
+      .ftr__cols{ grid-template-columns: repeat(3,1fr); }
+      .ftr__desc{ max-width:56ch; }
+    }
+    @media (max-width:800px){
+      .ftr__cols{ grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width:500px){
+      .ftr__cols{ grid-template-columns: 1fr; }
+      .ftr__bottom{ flex-direction:column; align-items:flex-start; gap:8px; }
+    }
+  </style>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer Columns",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#f3f3f3" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#111111" },
+
+    { "type": "image_picker", "id": "logo", "label": "Logo image (optional)" },
+    { "type": "text", "id": "brand_title", "label": "Brand title", "default": "SHOP.CO" },
+    { "type": "textarea", "id": "brand_text", "label": "Brand blurb", "default": "We have clothes that suits your style and which you're proud to wear. From women to men." },
+
+    { "type": "checkbox", "id": "show_socials", "label": "Show social icons", "default": true },
+    { "type": "url", "id": "social_x", "label": "X / Twitter URL" },
+    { "type": "url", "id": "social_facebook", "label": "Facebook URL" },
+    { "type": "url", "id": "social_instagram", "label": "Instagram URL" },
+    { "type": "url", "id": "social_github", "label": "GitHub URL" },
+
+    { "type": "text", "id": "col1_title", "label": "Column 1 heading", "default": "Company" },
+    { "type": "link_list", "id": "col1_menu", "label": "Column 1 menu" },
+
+    { "type": "text", "id": "col2_title", "label": "Column 2 heading", "default": "Help" },
+    { "type": "link_list", "id": "col2_menu", "label": "Column 2 menu" },
+
+    { "type": "text", "id": "col3_title", "label": "Column 3 heading", "default": "FAQ" },
+    { "type": "link_list", "id": "col3_menu", "label": "Column 3 menu" },
+
+    { "type": "text", "id": "col4_title", "label": "Column 4 heading", "default": "Resources" },
+    { "type": "link_list", "id": "col4_menu", "label": "Column 4 menu" },
+
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
+    { "type": "text", "id": "custom_copy", "label": "Custom copyright (optional)", "info": "e.g. Shop.co © 2000–2023, All Rights Reserved" }
+  ],
+  "presets": [{ "name": "Footer Columns" }]
+}
+{% endschema %}

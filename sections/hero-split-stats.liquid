@@ -1,0 +1,114 @@
+<section class="hs-wrap" style="background: {{ section.settings.bg | default: '#f5f5f5' }};">
+  <div class="page-width hs-grid">
+    <!-- LEFT: copy + CTA -->
+    <div class="hs-left">
+      <h1 class="hs-title">{{ section.settings.title }}</h1>
+
+      {% if section.settings.subtext != blank %}
+        <p class="hs-sub">{{ section.settings.subtext }}</p>
+      {% endif %}
+
+      {% if section.settings.btn_label != blank and section.settings.btn_link != blank %}
+        <a class="hs-btn" href="{{ section.settings.btn_link }}">{{ section.settings.btn_label }}</a>
+      {% endif %}
+
+      {% if section.blocks.size > 0 %}
+        <div class="hs-stats">
+          {% for block in section.blocks %}
+            <div class="hs-stat" {{ block.shopify_attributes }}>
+              <div class="hs-stat-num">{{ block.settings.number }}</div>
+              <div class="hs-stat-label">{{ block.settings.label }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- RIGHT: hero image (assets/hero.png by default, or image_picker) -->
+    <div class="hs-right">
+      {% assign hero_src = nil %}
+      {% if section.settings.use_asset and section.settings.asset_name != blank %}
+        {% assign hero_src = section.settings.asset_name | asset_url %}
+      {% elsif section.settings.hero_image != blank %}
+        {% assign hero_src = section.settings.hero_image | image_url: width: 1600 %}
+      {% endif %}
+
+      {% if hero_src %}
+        <img class="hs-hero-img" src="{{ hero_src }}" alt="{{ section.settings.hero_alt | escape }}" loading="eager">
+      {% endif %}
+
+      {% if section.settings.show_sparkles %}
+        <span class="hs-sparkle s1" style="--sc: {{ section.settings.sparkle_color }}"></span>
+        <span class="hs-sparkle s2" style="--sc: {{ section.settings.sparkle_color }}"></span>
+      {% endif %}
+    </div>
+  </div>
+
+  <style>
+    .hs-wrap{padding:48px }
+    .hs-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:36px;align-items:center}
+    .hs-left{padding:8px 0}
+    .hs-title{margin:0 0 12px;font-size:clamp(28px,5vw,56px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+    .hs-sub{margin:0 0 20px;color:#5b5b5b;max-width:56ch}
+    .hs-btn{display:inline-block;padding:12px 20px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-weight:600}
+    .hs-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
+    .hs-stat-num{font-weight:800;font-size:clamp(18px,2.6vw,28px)}
+    .hs-stat-label{color:#6b6b6b;font-size:.95rem}
+    .hs-right{position:relative}
+    .hs-hero-img{width:100%;height:auto;display:block;object-fit:cover}
+    .hs-sparkle{
+      --sc:#111; position:absolute; width:26px;height:26px;border-radius:4px; transform:rotate(45deg);
+      box-shadow:0 0 0 8px var(--sc) inset; opacity:.9;
+    }
+    .hs-sparkle.s1{top:32%;left:46%}
+    .hs-sparkle.s2{bottom:26%;left:52%}
+    @media (max-width:900px){
+      .hs-grid{grid-template-columns:1fr;gap:20px}
+      .hs-stats{grid-template-columns:repeat(3,1fr)}
+      .hs-sparkle{display:none}
+    }
+    @media (max-width:600px){
+      .hs-stats{grid-template-columns:1fr 1fr}
+    }
+  </style>
+
+  {% schema %}
+  {
+    "name": "Hero Split + Stats",
+    "settings": [
+      { "type": "color", "id": "bg", "label": "Background color", "default": "#f5f5f5" },
+      { "type": "text", "id": "title", "label": "Title", "default": "FIND CLOTHES THAT MATCHES YOUR STYLE" },
+      { "type": "text", "id": "subtext", "label": "Subtext", "default": "Browse through our diverse range of meticulously crafted garments, designed to bring out your individuality and cater to your sense of style." },
+      { "type": "checkbox", "id": "use_asset", "label": "Use image from assets/", "default": true },
+      { "type": "text", "id": "asset_name", "label": "Asset file name", "default": "hero.png" },
+      { "type": "image_picker", "id": "hero_image", "label": "Fallback image (image_picker)" },
+      { "type": "text", "id": "hero_alt", "label": "Image alt", "default": "Models wearing products" },
+      { "type": "text", "id": "btn_label", "label": "Button label", "default": "Shop Now" },
+      { "type": "url", "id": "btn_link", "label": "Button link", "default": "/collections/all" },
+      { "type": "checkbox", "id": "show_sparkles", "label": "Show sparkles", "default": true },
+      { "type": "color", "id": "sparkle_color", "label": "Sparkle color", "default": "#111111" }
+    ],
+    "blocks": [
+      {
+        "type": "stat",
+        "name": "Stat",
+        "settings": [
+          { "type": "text", "id": "number", "label": "Number", "default": "200+" },
+          { "type": "text", "id": "label", "label": "Label", "default": "International Brands" }
+        ]
+      }
+    ],
+    "max_blocks": 6,
+    "presets": [
+      {
+        "name": "Hero Split + Stats",
+        "blocks": [
+          { "type": "stat", "settings": { "number": "200+", "label": "International Brands" } },
+          { "type": "stat", "settings": { "number": "2,000+", "label": "High-Quality Products" } },
+          { "type": "stat", "settings": { "number": "30,000+", "label": "Happy Customers" } }
+        ]
+      }
+    ]
+  }
+  {% endschema %}
+</section>

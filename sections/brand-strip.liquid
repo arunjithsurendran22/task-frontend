@@ -1,0 +1,112 @@
+<section class="brand-strip">
+  <!-- full-width bar -->
+  <div
+    class="full-width brand-strip-bg"
+    style="
+      --pad-x: {{ section.settings.pad_x }}px;
+      --pad-y: {{ section.settings.pad_y }}px;
+      background: {{ section.settings.bg_color }};
+      color: {{ section.settings.text_color }};
+    "
+  >
+    <div class="page-width">
+      <ul class="brands-row" style="--gap: {{ section.settings.gap }}px;">
+        {% for block in section.blocks %}
+          <li class="brand-item" {{ block.shopify_attributes }}>
+            {% if block.settings.brand_image != blank %}
+              <img
+                class="brand-logo{% if block.settings.invert_logo %} brand-logo--invert{% endif %}"
+                src="{{ block.settings.brand_image | image_url: width: 600 }}"
+                alt="{{ block.settings.brand_text | default: 'Brand' | escape }}"
+                loading="lazy"
+                style="height: {{ block.settings.image_height }}px;">
+            {% else %}
+              <span class="brand-text{% if block.settings.bold %} brand-text--bold{% endif %}">
+                {{ block.settings.brand_text }}
+              </span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <style>
+    /* container paddings now use vars defined on .brand-strip-bg */
+    .brand-strip-bg{
+      padding-block: var(--pad-y, 14px);
+      padding-inline: var(--pad-x, 24px);
+    }
+    .brands-row{
+      display:flex; flex-wrap:wrap; align-items:center;
+      justify-content:space-between; gap: var(--gap, 48px);
+      list-style:none; margin:0; padding:0;
+    }
+    .brand-item{ flex:0 0 auto; }
+
+    /* text brands */
+    .brand-text{
+      color: currentColor;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-size: clamp(16px, 2.2vw, 24px);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .brand-text--bold{ font-weight: 800; }
+
+    /* image brands */
+    .brand-logo{ display:block; height:auto; width:auto; max-width: 180px; object-fit: contain; filter: none; }
+    .brand-logo--invert{ filter: invert(1) brightness(1.2) contrast(1.1); }
+
+    /* responsive tweaks */
+    @media (max-width: 900px){
+      .brands-row{ justify-content:center; gap: 32px; }
+    }
+    @media (max-width: 520px){
+      .brand-text{ font-size: clamp(14px, 5vw, 18px); }
+      .brand-logo{ max-width: 140px; }
+      /* optional: soften side padding a bit on tiny screens */
+      .brand-strip-bg{ padding-inline: max(12px, var(--pad-x, 24px)); }
+    }
+  </style>
+
+  {% schema %}
+  {
+    "name": "Brand Strip",
+    "settings": [
+      { "type": "color", "id": "bg_color", "label": "Background", "default": "#000000" },
+      { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+      { "type": "range", "id": "gap", "label": "Spacing between items (px)", "min": 12, "max": 80, "step": 2, "default": 48 },
+      { "type": "range", "id": "pad_y", "label": "Vertical padding (px)", "min": 8, "max": 40, "step": 2, "default": 14 },
+      { "type": "range", "id": "pad_x", "label": "Horizontal padding (px)", "min": 0, "max": 80, "step": 2, "default": 24 }
+    ],
+    "blocks": [
+      {
+        "type": "brand",
+        "name": "Brand",
+        "settings": [
+          { "type": "image_picker", "id": "brand_image", "label": "Logo image (optional)" },
+          { "type": "text", "id": "brand_text", "label": "Text (used if no image)", "default": "VERSACE" },
+          { "type": "checkbox", "id": "bold", "label": "Bold text", "default": false },
+          { "type": "range", "id": "image_height", "label": "Logo height (px)", "min": 16, "max": 60, "step": 2, "default": 32 },
+          { "type": "checkbox", "id": "invert_logo", "label": "Invert logo colors (make light)", "default": true }
+        ]
+      }
+    ],
+    "max_blocks": 10,
+    "presets": [
+      {
+        "name": "Brand Strip",
+        "blocks": [
+          { "type": "brand", "settings": { "brand_text": "VERSACE" } },
+          { "type": "brand", "settings": { "brand_text": "ZARA" } },
+          { "type": "brand", "settings": { "brand_text": "GUCCI" } },
+          { "type": "brand", "settings": { "brand_text": "PRADA", "bold": true } },
+          { "type": "brand", "settings": { "brand_text": "Calvin Klein" } }
+        ]
+      }
+    ]
+  }
+  {% endschema %}
+</section>

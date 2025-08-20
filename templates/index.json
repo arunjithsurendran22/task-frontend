@@ -1,0 +1,115 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-split-stats",
+      "settings": {},
+      "blocks": {
+        "stat1": {
+          "type": "stat",
+          "settings": { "number": "200+", "label": "International Brands" }
+        },
+        "stat2": {
+          "type": "stat",
+          "settings": { "number": "2,000+", "label": "High-Quality Products" }
+        },
+        "stat3": {
+          "type": "stat",
+          "settings": { "number": "30,000+", "label": "Happy Customers" }
+        }
+      },
+      "block_order": ["stat1", "stat2", "stat3"]
+    },
+    "brands": {
+      "type": "brand-strip",
+      "settings": {
+        "bg_color": "#000000",
+        "text_color": "#ffffff",
+        "gap": 48,
+        "pad_y": 14
+      },
+      "blocks": {
+        "b1": {
+          "type": "brand",
+          "settings": {
+            "brand_text": "VERSACE",
+            "bold": false,
+            "invert_logo": true,
+            "image_height": 32
+          }
+        },
+        "b2": {
+          "type": "brand",
+          "settings": {
+            "brand_text": "ZARA",
+            "bold": false,
+            "invert_logo": true,
+            "image_height": 32
+          }
+        },
+        "b3": {
+          "type": "brand",
+          "settings": {
+            "brand_text": "GUCCI",
+            "bold": false,
+            "invert_logo": true,
+            "image_height": 32
+          }
+        },
+        "b4": {
+          "type": "brand",
+          "settings": {
+            "brand_text": "PRADA",
+            "bold": true,
+            "invert_logo": true,
+            "image_height": 32
+          }
+        },
+        "b5": {
+          "type": "brand",
+          "settings": {
+            "brand_text": "Calvin Klein",
+            "bold": false,
+            "invert_logo": true,
+            "image_height": 32
+          }
+        }
+      },
+      "block_order": ["b1", "b2", "b3", "b4", "b5"]
+    },
+
+    "arrivals": {
+      "type": "new-arrivals",
+      "settings": {
+        "heading": "NEW ARRIVALS",
+        "limit": 4,
+        "show_view_all": true,
+        "view_all_label": "View All",
+        "show_placeholders": true
+      }
+    },
+    "topselling": {
+      "type": "top-selling",
+      "settings": {
+        "heading": "TOP SELLING",
+        "limit": 4,
+        "show_placeholders": true,
+        "show_view_all": true,
+        "view_all_label": "View All"
+      }
+    },
+    "styleCats": {
+      "type": "style-categories",
+      "settings": {
+        "title": "BROWSE BY DRESS STYLE"
+      },
+      "blocks": {
+        "t1": { "type": "tile", "settings": { "label": "Casual" } },
+        "t2": { "type": "tile", "settings": { "label": "Formal" } },
+        "t3": { "type": "tile", "settings": { "label": "Party" } },
+        "t4": { "type": "tile", "settings": { "label": "Gym" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"]
+    }
+  },
+  "order": ["hero", "brands",  "arrivals", "topselling","styleCats"]
+}

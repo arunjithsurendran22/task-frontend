@@ -1,0 +1,65 @@
+{%- liquid
+  assign featured = product.featured_image
+  assign price    = product.price_min | default: 0
+  assign compare  = product.compare_at_price_max | default: 0
+
+  # figure out if it's on sale (can't do comparisons inside assign)
+  assign on_sale = false
+  if compare and compare > 0 and compare > price
+    assign on_sale = true
+  endif
+
+  # percent off (rounded)
+  if on_sale
+    assign saving = compare | minus: price
+    assign pct    = saving | times: 100 | divided_by: compare | round
+  endif
+
+  # optional rating via metafield: reviews.rating
+  assign rating_val = 0
+  if product.metafields.reviews.rating.value
+    assign rating_val = product.metafields.reviews.rating.value
+  elsif product.metafields.reviews.rating
+    assign rating_val = product.metafields.reviews.rating
+  endif
+  assign rating_int = rating_val | floor
+-%}
+
+<article class="pc-card" data-product-id="{{ product.id }}">
+  <a class="pc-media" href="{{ product.url }}">
+    {% if featured %}
+      <img
+        src="{{ featured | image_url: width: 900 }}"
+        alt="{{ featured.alt | default: product.title | escape }}"
+        loading="lazy">
+    {% else %}
+      <div class="pc-placeholder"></div>
+    {% endif %}
+  </a>
+
+  <div class="pc-body">
+    <a class="pc-title" href="{{ product.url }}">{{ product.title }}</a>
+
+    {% if rating_val > 0 %}
+      <div class="pc-rating">
+        <span class="pc-stars">
+          {% for i in (1..5) %}
+            <span class="star{% if i <= rating_int %} filled{% endif %}">★</span>
+          {% endfor %}
+        </span>
+        <span class="pc-rating-text">{{ rating_val }}/5</span>
+      </div>
+    {% endif %}
+
+    <div class="pc-price">
+      <strong>{{ price | money }}</strong>
+      {% if on_sale %}
+        <s>{{ compare | money }}</s>
+        <span class="pc-badge">-{{ pct }}%</span>
+      {% endif %}
+      {% unless product.available %}
+        <span class="pc-badge" style="background:#eee;color:#666">Sold out</span>
+      {% endunless %}
+    </div>
+  </div>
+</article>

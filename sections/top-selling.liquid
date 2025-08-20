@@ -1,0 +1,101 @@
+<section class="ts-wrap">
+  <div class="page-width">
+    <h2 class="ts-title">{{ section.settings.heading }}</h2>
+
+    <div class="ts-grid">
+      {% assign _shown = 0 %}
+
+      {% if section.settings.collection != blank %}
+        {%- comment -%}
+          Products are returned in the collection’s sort order.
+          Set the chosen collection’s sort to “Best selling” in Admin.
+        {%- endcomment -%}
+        {% for product in section.settings.collection.products limit: section.settings.limit %}
+          {% render 'product-card', product: product %}
+          {% assign _shown = _shown | plus: 1 %}
+        {% endfor %}
+      {% else %}
+        {% for product in collections['all'].products limit: section.settings.limit %}
+          {% render 'product-card', product: product %}
+          {% assign _shown = _shown | plus: 1 %}
+        {% endfor %}
+      {% endif %}
+
+      {% if section.settings.show_placeholders and _shown == 0 %}
+        {% assign count = section.settings.limit | default: 4 %}
+        {% for i in (1..count) %}
+          <article class="pc-card pc-card--placeholder">
+            <a class="pc-media"><div class="pc-placeholder pc-shimmer"></div></a>
+            <div class="pc-body">
+              <span class="pc-title">Top Seller {{ i }}</span>
+              <div class="pc-rating">
+                <span class="pc-stars">{% for s in (1..5) %}<span class="star">★</span>{% endfor %}</span>
+                <span class="pc-rating-text">0/5</span>
+              </div>
+              <div class="pc-price"><strong>$0.00</strong></div>
+            </div>
+          </article>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    {% if section.settings.show_view_all and section.settings.collection != blank %}
+      <div class="ts-cta">
+        <a class="ts-btn" href="{{ section.settings.collection.url }}">{{ section.settings.view_all_label }}</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <style>
+    .ts-wrap{
+      margin-top:30px
+    }
+    .ts-title{
+      text-align:center; font-size:clamp(22px,3.8vw,42px);
+      font-weight:900; letter-spacing:-.02em; margin: 8px 0 22px;
+    }
+    .ts-grid{
+      display:grid; gap:22px;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+    }
+    @media (max-width: 1100px){ .ts-grid{ grid-template-columns:repeat(3,1fr); } }
+    @media (max-width: 900px){ .ts-grid{ grid-template-columns:repeat(2,1fr); } }
+    @media (max-width: 560px){ .ts-grid{ grid-template-columns:1fr; } }
+
+    /* slight visual style lift for this section */
+    .ts-wrap .pc-card{ border:1px solid #eee; border-radius:16px; overflow:hidden; background:#fff; }
+    .ts-wrap .pc-media{ padding:22px; }
+    .ts-wrap .pc-media img{ background:#f1efef; border-radius:14px; height:230px; object-fit:contain; }
+
+    /* placeholders */
+    .pc-card--placeholder .pc-title{ color:#aaa }
+    .pc-card--placeholder .pc-price strong{ color:#bbb }
+    @keyframes shine { to { background-position-x: -200%; } }
+    .pc-shimmer{
+      background: linear-gradient(110deg, #f7f7f7 8%, #ededed 18%, #f7f7f7 33%);
+      background-size: 200% 100%;
+      animation: 1.2s shine linear infinite;
+    }
+
+    .ts-cta{ display:flex; justify-content:center; margin-top:22px; }
+    .ts-btn{
+      display:inline-block; padding:12px 22px; border-radius:999px;
+      border:1px solid #ddd; background:#fff; text-decoration:none; color:inherit;
+    }
+  </style>
+
+  {% schema %}
+  {
+    "name": "Top Selling",
+    "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "TOP SELLING" },
+      { "type": "collection", "id": "collection", "label": "Collection (set sort to Best selling in Admin)" },
+      { "type": "range", "id": "limit", "label": "Products to show", "min": 1, "max": 12, "step": 1, "default": 4 },
+      { "type": "checkbox", "id": "show_placeholders", "label": "Show placeholders when empty", "default": true },
+      { "type": "checkbox", "id": "show_view_all", "label": "Show 'View All' button", "default": true },
+      { "type": "text", "id": "view_all_label", "label": "View All label", "default": "View All" }
+    ],
+    "presets": [{ "name": "Top Selling" }]
+  }
+  {% endschema %}
+</section>
